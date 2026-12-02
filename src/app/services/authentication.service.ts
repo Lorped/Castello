@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 // import 'rxjs/add/operator/map' ;
 
@@ -10,6 +10,10 @@ export interface LoginResponse {
 @Injectable()
 export class AuthenticationService {
   private http = inject(HttpClient);
+  private readonly loggedIn = signal(
+    sessionStorage.getItem('CastelloUser') !== null || sessionStorage.getItem('CastelloMaster') !== null
+  );
+  readonly isLoggedIn = this.loggedIn.asReadonly();
 
 
   login(email: string, password: string) {
@@ -25,10 +29,15 @@ export class AuthenticationService {
     });
   }
 
+  startSession(role: 'user' | 'master', userId: number | string) {
+    sessionStorage.setItem(role === 'master' ? 'CastelloMaster' : 'CastelloUser', String(userId));
+    this.loggedIn.set(true);
+  }
 
   logout() {
     // remove user from local storage to log user out
     sessionStorage.removeItem('CastelloUser');
     sessionStorage.removeItem('CastelloMaster');
+    this.loggedIn.set(false);
   }
 }

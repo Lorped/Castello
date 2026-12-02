@@ -5,7 +5,6 @@ import { Router, RouterLink } from '@angular/router';
 
 import { Status } from '../globals';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatFormField, MatInput, MatError, MatSuffix } from '@angular/material/input';
 import { MatIconButton, MatButton } from '@angular/material/button';
@@ -15,7 +14,7 @@ import { MatIcon } from '@angular/material/icon';
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
 })
 export class LoginComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
@@ -59,7 +58,7 @@ export class LoginComponent implements OnInit {
         data => {
 
           this.status.IDutente = Number(data[0].IDutente);
-          sessionStorage.setItem('CastelloUser', String(data[0].IDutente));
+          this.authenticationService.startSession('user', data[0].IDutente);
           this.router.navigate(['main']);
         },
         error => {

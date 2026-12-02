@@ -3,7 +3,6 @@ import { FormControl, FormGroup, Validators, AbstractControl, FormsModule, React
 import { SignupService } from '../services/signup.service';
 import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatFormField, MatLabel, MatInput, MatError, MatSuffix } from '@angular/material/input';
 import { MatIconButton, MatButton } from '@angular/material/button';
@@ -14,7 +13,7 @@ import { MatCheckbox } from '@angular/material/checkbox';
     selector: 'app-register',
     templateUrl: './register.component.html',
     styleUrls: ['./register.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatError, MatIconButton, MatSuffix, MatIcon, MatCheckbox, MatButton, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatError, MatIconButton, MatSuffix, MatIcon, MatCheckbox, MatButton, RouterLink]
 })
 export class RegisterComponent implements OnInit {
   private signupService = inject(SignupService);

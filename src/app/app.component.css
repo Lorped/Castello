@@ -1,1 +1,23 @@
 
+.toolbar-title {
+  margin-left: 0.5rem;
+  font-family: Kunstler, cursive;
+  font-size: 2.5rem;
+}
+
+.drawer-container {
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+  background: transparent;
+}
+
+mat-drawer {
+  width: min(260px, 85vw);
+}
+
+@media (max-width: 599px) {
+  .drawer-container {
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
+  }
+}

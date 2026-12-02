@@ -3,7 +3,6 @@ import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } 
 import { ProfessioneFormOption, SchedaService, XspecialFormOption } from '../services/index';
 import { Status, Personaggio} from '../globals';
 import { Router } from '@angular/router';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle } from '@angular/material/card';
 import { MatFormField, MatInput, MatError, MatLabel, MatSuffix, MatHint } from '@angular/material/input';
 import { MatDatepickerInput, MatDatepickerToggle, MatDatepicker } from '@angular/material/datepicker';
@@ -14,7 +13,7 @@ import { MatButton } from '@angular/material/button';
     selector: 'app-main',
     templateUrl: './main.component.html',
     styleUrls: ['./main.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, FormsModule, ReactiveFormsModule, MatFormField, MatInput, MatError, MatLabel, MatDatepickerInput, MatDatepickerToggle, MatSuffix, MatDatepicker, MatSelect, MatOption, MatHint, MatButton]
+    imports: [MatCard, MatCardTitle, FormsModule, ReactiveFormsModule, MatFormField, MatInput, MatError, MatLabel, MatDatepickerInput, MatDatepickerToggle, MatSuffix, MatDatepicker, MatSelect, MatOption, MatHint, MatButton]
 })
 export class MainComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);

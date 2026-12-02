@@ -15,7 +15,6 @@ import { getMessaging , getToken , onMessage} from 'firebase/messaging';
 
 import { environment } from "../../environments/environment";
 import { HttpClient } from '@angular/common/http';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatFormField, MatInput, MatError, MatSuffix } from '@angular/material/input';
 import { MatIconButton, MatButton } from '@angular/material/button';
@@ -26,7 +25,7 @@ import { MatIcon } from '@angular/material/icon';
     selector: 'app-login',
     templateUrl: './loginmaster.component.html',
     styleUrls: ['./loginmaster.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
 })
 export class LoginmasterComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
@@ -62,7 +61,7 @@ export class LoginmasterComponent implements OnInit {
       .subscribe(
         data => {
           this.status.IDutente = Number(data[0].IDutente);
-          sessionStorage.setItem('CastelloMaster', String(data[0].IDutente));
+          this.authenticationService.startSession('master', data[0].IDutente);
 
           /***
           provideFirebaseApp(() => initializeApp(environment.firebase));

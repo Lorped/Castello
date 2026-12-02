@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Magia, OggettiService } from '../services/index';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatButton } from '@angular/material/button';
@@ -12,7 +11,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-magielist',
     templateUrl: './magielist.component.html',
     styleUrls: ['./magielist.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, MatButton, FormsModule, MatFormField, MatInput, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatDivider, MatButton, FormsModule, MatFormField, MatInput, RouterLink]
 })
 export class MagielistComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);

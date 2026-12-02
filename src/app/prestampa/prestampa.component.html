@@ -1,0 +1,66 @@
+<div class="container">
+  <mat-card>
+    <mat-card-title>Selezione oggetti per la stampa</mat-card-title>
+    <mat-card-content>
+      @if (caricamento()) {
+        <p>Caricamento oggetti...</p>
+      } @else if (errore()) {
+        <p role="alert">{{ errore() }}</p>
+      } @else {
+        <form [action]="urlStampa" method="post" target="_blank">
+          <input type="hidden" name="righe" [value]="datiStampa()">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!validi()">
+            Stampa oggetti
+          </button>
+          <p>Seleziona gli oggetti e indica una quantità da 1 a 10 per ciascuno.</p>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <mat-checkbox [checked]="tuttiSelezionati()"
+                      [indeterminate]="selezionati().length > 0 && !tuttiSelezionati()"
+                      (change)="selezionaTutti($event.checked)" aria-label="Seleziona tutti gli oggetti">
+                    </mat-checkbox>
+                  </th>
+                  <th scope="col">ID</th>
+                  <th scope="col">Nome oggetto</th>
+                  <th scope="col">Quantità</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (riga of righe(); track riga.id) {
+                  <tr>
+                    <td>
+                      <mat-checkbox [checked]="riga.selezionato"
+                        (change)="seleziona(riga.id, $event.checked)"
+                        [attr.aria-label]="'Seleziona ' + riga.nome">
+                      </mat-checkbox>
+                    </td>
+                    <td>{{ riga.id }}</td>
+                    <td>{{ riga.nome }}</td>
+                    <td>
+                      <mat-form-field>
+                        <mat-label>Quantità</mat-label>
+                        <input #quantita matInput type="number" min="1" max="10" step="1"
+                          [value]="riga.quantita" [disabled]="!riga.selezionato"
+                          [attr.aria-label]="'Quantità per ' + riga.nome"
+                          (input)="cambiaQuantita(riga.id, quantita)">
+                      </mat-form-field>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          @if (selezionati().length > 0 && !validi()) {
+            <p role="alert">La quantità di ogni oggetto selezionato deve essere un numero intero da 1 a 10.</p>
+          }
+          @if (righe().length === 0) {
+            <p>Nessun oggetto disponibile.</p>
+          }
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

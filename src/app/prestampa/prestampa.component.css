@@ -1,0 +1,30 @@
+.container {
+  width: min(95%, 1000px);
+  margin: 1rem auto;
+}
+
+mat-card {
+  padding: 1rem;
+}
+
+mat-card-title {
+  margin-bottom: 1rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.25rem 0.5rem;
+}
+
+mat-form-field {
+  width: 100px;
+}

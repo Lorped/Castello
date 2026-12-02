@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
 
@@ -8,7 +7,7 @@ import { MatButton } from '@angular/material/button';
     selector: 'app-master',
     templateUrl: './master.component.html',
     styleUrls: ['./master.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatButton]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatButton]
 })
 export class MasterComponent {
   private router = inject(Router);
@@ -31,6 +30,6 @@ export class MasterComponent {
     this.router.navigate(['listscan']);
   }
   logout(){
-    this.router.navigate(['login']);
+    this.router.navigate(['loginmaster']);
   }
 }

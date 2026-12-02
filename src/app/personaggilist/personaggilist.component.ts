@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import {  PersonaggioService } from '../services/index';
 import { Personaggio } from '../globals';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatCheckbox } from '@angular/material/checkbox';
 import { MatButton } from '@angular/material/button';
@@ -15,7 +14,7 @@ import { MatFormField, MatLabel, MatInput, MatHint } from '@angular/material/inp
     selector: 'app-personaggilist',
     templateUrl: './personaggilist.component.html',
     styleUrls: ['./personaggilist.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatCheckbox, MatButton, NgClass, RouterLink, MatDivider, FormsModule, MatFormField, MatLabel, MatInput, MatHint]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatCheckbox, MatButton, NgClass, RouterLink, MatDivider, FormsModule, MatFormField, MatLabel, MatInput, MatHint]
 })
 export class PersonaggilistComponent implements OnInit {
   private personaggi = inject(PersonaggioService);

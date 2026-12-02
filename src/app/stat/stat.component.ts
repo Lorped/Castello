@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import { Statistica } from '../globals';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 
@@ -17,7 +16,7 @@ interface StatResponse {
     selector: 'app-stat',
     templateUrl: './stat.component.html',
     styleUrls: ['./stat.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink]
 })
 
 

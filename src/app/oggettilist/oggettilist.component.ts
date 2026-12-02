@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Oggetto, OggettiService } from '../services/index';
 import { FormsModule } from '@angular/forms';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatButton } from '@angular/material/button';
@@ -13,7 +12,7 @@ import { MatFormField, MatInput } from '@angular/material/input';
     selector: 'app-oggettilist',
     templateUrl: './oggettilist.component.html',
     styleUrls: ['./oggettilist.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, MatButton, RouterLink, FormsModule, MatRadioGroup, MatRadioButton, MatFormField, MatInput]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatDivider, MatButton, RouterLink, FormsModule, MatRadioGroup, MatRadioButton, MatFormField, MatInput]
 })
 
 
@@ -81,13 +80,5 @@ export class OggettilistComponent implements OnInit {
     });
 
   }
-
-  openstampaoggetti() {
-    const win = window.open("wsPHP/stampaoggetti.php", '_blank');
-    if (win) {
-      win.focus();
-    }
-  }
-
 
 }

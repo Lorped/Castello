@@ -10,7 +10,6 @@ import {
 import { SchedaService } from '../services/index';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgForm, FormsModule } from '@angular/forms';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatFormField, MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
@@ -21,7 +20,7 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
     selector: 'app-oggettochange',
     templateUrl: './oggettochange.component.html',
     styleUrls: ['./oggettochange.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, FormsModule, MatFormField, MatInput, MatButton, MatSelect, MatOption, MatSlideToggle, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, FormsModule, MatFormField, MatInput, MatButton, MatSelect, MatOption, MatSlideToggle, RouterLink]
 })
 export class OggettochangeComponent implements OnInit {
 private readonly changeDetectorRef = inject(ChangeDetectorRef);

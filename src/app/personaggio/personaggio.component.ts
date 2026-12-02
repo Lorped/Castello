@@ -3,7 +3,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SchedaService } from '../services/scheda.service';
 import { Personaggio } from '../globals';
 import { Listscan, Listpaired, Listmagie, Listmagiex } from '../services/oggetti.service';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { DatePipe } from '@angular/common';
@@ -12,7 +11,7 @@ import { DatePipe } from '@angular/common';
     selector: 'app-personaggio',
     templateUrl: './personaggio.component.html',
     styleUrls: ['./personaggio.component.css'],
-    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink, DatePipe]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink, DatePipe]
 })
 export class PersonaggioComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);

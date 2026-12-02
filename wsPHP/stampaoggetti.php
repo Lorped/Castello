@@ -1,11 +1,60 @@
 <?php
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	http_response_code(405);
+	header('Allow: POST');
+	exit('Seleziona gli oggetti dalla pagina di prestampa.');
+}
 
-	include ('db.inc.php');
+$dati = $_POST['righe'] ?? '';
+$righe = is_string($dati) ? json_decode($dati, true) : null;
+if (!is_array($righe) || count($righe) === 0 || !array_is_list($righe)) {
+	http_response_code(400);
+	exit('Selezione degli oggetti non valida.');
+}
 
+$ids = [];
+$valori = [];
+foreach ($righe as $riga) {
+	if (!is_array($riga) || !isset($riga['IDoggetto'], $riga['quantita']) ||
+		!is_int($riga['IDoggetto']) || $riga['IDoggetto'] < 1 || $riga['IDoggetto'] > 2147483647 ||
+		!is_int($riga['quantita']) || $riga['quantita'] < 1 || $riga['quantita'] > 10 ||
+		isset($ids[$riga['IDoggetto']])) {
+		http_response_code(400);
+		exit('Selezione o quantità non valida.');
+	}
+	$ids[$riga['IDoggetto']] = true;
+	$valori[] = '(' . $riga['IDoggetto'] . ',' . $riga['quantita'] . ')';
+}
 
-include('../../phpqrcode2/lib/full/qrlib.php');
+try {
+	require_once __DIR__ . '/../../phpqrcode2/lib/full/qrlib.php';
+	mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+	require __DIR__ . '/db.inc.php';
 
+	mysqli_query($db, 'LOCK TABLES prestampa WRITE, oggetti READ');
+	try {
+		$result = mysqli_query($db, 'SELECT COUNT(*) AS totale FROM oggetti WHERE IDoggetto IN (' . implode(',', array_keys($ids)) . ')');
+		if ((int) mysqli_fetch_assoc($result)['totale'] !== count($ids)) {
+			throw new UnexpectedValueException('Uno o più oggetti selezionati non esistono più.');
+		}
 
+		mysqli_query($db, 'DELETE FROM prestampa');
+		mysqli_query($db, 'INSERT INTO prestampa (idoggetto, quantita) VALUES ' . implode(',', $valori));
+		$result = mysqli_query($db, 'SELECT oggetti.IDoggetto, oggetti.scan, oggetti.Tipo, prestampa.quantita
+			FROM prestampa INNER JOIN oggetti ON oggetti.IDoggetto = prestampa.idoggetto
+			ORDER BY oggetti.IDoggetto');
+		$oggetti = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	} finally {
+		mysqli_query($db, 'UNLOCK TABLES');
+	}
+} catch (UnexpectedValueException $error) {
+	http_response_code(400);
+	exit($error->getMessage());
+} catch (Throwable $error) {
+	error_log('Errore nella preparazione della stampa: ' . $error->getMessage());
+	http_response_code(500);
+	exit('Impossibile preparare la stampa. Riprova più tardi.');
+}
 ?>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -130,20 +179,18 @@ include('../../phpqrcode2/lib/full/qrlib.php');
 	<div class="list-align" style="display: block;" >
 
 <?php
-		$Mysql="SELECT * FROM oggetti";
-		$Result=mysqli_query($db, $Mysql);
-		while ($res=mysqli_fetch_array($Result)) {
+		foreach ($oggetti as $res) {
 
 
 			$text=(string)$res['scan'];
-			$tt=$text;
+			$tt=hash('sha256', $text);
 
 			$id=$res['IDoggetto'];
 
 			$tipo=$res['Tipo'];
 
 
-			$src ='../assets/cart_'.$tipo.'_new.jpg';
+			$src ='../assets/cart_'.htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8').'_new.jpg';
 
 
 			//QRcode::png($text);
@@ -163,6 +210,7 @@ include('../../phpqrcode2/lib/full/qrlib.php');
 			QRcode::svg($text, 'id-of-svg', $saveToFile, QR_ECLEVEL_Q, $imageWidth, $size, $margin  );
 
 
+			for ($i = 0; $i < (int) $res['quantita']; $i++) {
 ?>
 
 			<div class="list" style="border: 1px solid #000;">
@@ -177,6 +225,7 @@ include('../../phpqrcode2/lib/full/qrlib.php');
 			</div>
 <?php
 			}
+		}
 ?>
 
 	</div>

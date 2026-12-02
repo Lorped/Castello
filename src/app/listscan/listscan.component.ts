@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Listscan, Listpaired , Listrisposte, OggettiService } from '../services/index';
-import { MatToolbar } from '@angular/material/toolbar';
 import { MatCard, MatCardContent, MatCardTitle } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatButton } from '@angular/material/button';
@@ -11,7 +10,7 @@ import { RouterLink } from '@angular/router';
     selector: 'app-listscan',
     templateUrl: './listscan.component.html',
     styleUrls: ['./listscan.component.css'],
-    imports: [MatToolbar, MatCard, MatCardContent, MatCardTitle, MatDivider, MatButton, NgClass, RouterLink, DatePipe]
+    imports: [MatCard, MatCardContent, MatCardTitle, MatDivider, MatButton, NgClass, RouterLink, DatePipe]
 })
 export class ListscanComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);

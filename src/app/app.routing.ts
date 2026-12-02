@@ -28,6 +28,7 @@ export const APP_ROUTES: Routes = [
     { path: 'master', component: MasterComponent },
     { path: 'stat', component: StatComponent },
     { path: 'oggettilist', component: OggettilistComponent },
+    { path: 'prestampa', loadComponent: () => import('./prestampa/prestampa.component').then(m => m.PrestampaComponent) },
     { path: 'oggetto/:id', component: OggettochangeComponent },
     { path: 'personaggilist', component: PersonaggilistComponent },
     { path: 'listscan', component: ListscanComponent },
