@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { IntroComponent } from './intro/intro.component';
 import { RegisterComponent } from './register/register.component';
 import { LoginComponent } from './login/login.component';
 import { MainComponent } from './main/main.component';
@@ -21,7 +20,7 @@ import { MagielistComponent } from './magielist/magielist.component';
 export const APP_ROUTES: Routes = [
 
 
-    { path: '', component: IntroComponent },
+    { path: '', redirectTo: 'loginmaster', pathMatch: 'full' },
     { path: 'register', component: RegisterComponent },
     { path: 'login', component: LoginComponent },
     { path: 'loginmaster', component: LoginmasterComponent },
@@ -37,5 +36,5 @@ export const APP_ROUTES: Routes = [
 
 
     // otherwise redirect to home
-    { path: '**', redirectTo: '' }
+    { path: '**', redirectTo: 'loginmaster' }
 ];

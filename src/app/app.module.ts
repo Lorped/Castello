@@ -1,7 +1,6 @@
 import { NgModule, isDevMode } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 
@@ -32,7 +31,6 @@ import { PersonaggilistComponent } from './personaggilist/personaggilist.compone
 import { ListscanComponent } from './listscan/listscan.component';
 import { PersonaggioComponent } from './personaggio/personaggio.component';
 import { MagielistComponent } from './magielist/magielist.component';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
@@ -53,12 +51,7 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { environment } from '../environments/environment';
 import { ServiceWorkerModule } from '@angular/service-worker';
 
-import {
-  MAT_MOMENT_DATE_FORMATS,
-  MomentDateAdapter,
-  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
-} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
 
 @NgModule({ declarations: [
         AppComponent,
@@ -77,7 +70,6 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/
         MagielistComponent
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
-        BrowserAnimationsModule,
         FormsModule,
         ReactiveFormsModule,
         MatInputModule,
@@ -111,9 +103,7 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/
         SchedaService,
         OggettiService,
         PersonaggioService,
-        provideAnimationsAsync(),
         { provide: MAT_DATE_LOCALE, useValue: 'it' },
-        { provide: MAT_MOMENT_DATE_ADAPTER_OPTIONS, useValue: { strict: true } },
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
     ] })
 export class AppModule { }
