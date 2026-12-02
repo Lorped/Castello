@@ -24,7 +24,6 @@ export class LoginComponent implements OnInit {
 
 
   errmsg = '';
-  returnUrl = '';
 
   loginFormGroup = new FormGroup ({
     email: new FormControl('', {

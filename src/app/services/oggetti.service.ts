@@ -22,6 +22,11 @@ export interface OggettoPairOption {
   nome: string;
 }
 
+export interface OggettoPrestampa {
+  IDoggetto: number | string;
+  nome: string;
+}
+
 export interface ListscanResponse {
   scan: Listscan[];
   paired: Listpaired[];
@@ -167,6 +172,10 @@ export class OggettiService {
 
   listoggetti () {
     return this.http.get<Oggetto[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php' );
+  }
+
+  listoggettiPrestampa() {
+    return this.http.get<OggettoPrestampa[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php?view=prestampa');
   }
 
   listmagie () {

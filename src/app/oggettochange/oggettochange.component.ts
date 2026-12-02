@@ -7,7 +7,6 @@ import {
   ProfessioneEffettoOption,
   SpecialEffettoOption,
 } from '../services/index';
-import { SchedaService } from '../services/index';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NgForm, FormsModule } from '@angular/forms';
 import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
@@ -26,7 +25,6 @@ export class OggettochangeComponent implements OnInit {
 private readonly changeDetectorRef = inject(ChangeDetectorRef);
 private oggettiService = inject(OggettiService);
 private route = inject(ActivatedRoute);
-private scheda = inject(SchedaService);
 
 @ViewChild('oggettoForm', { static: true }) oggettoForm!: NgForm;
 

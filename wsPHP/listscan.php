@@ -21,6 +21,7 @@ include ('db.inc.php');
 $out1 = [];
 $out2 = [];
 $out3 = [];
+$out4 = [];
 
 
 $MySql="SELECT logscan.IDutente, logscan.IDoggetto, data,
@@ -29,11 +30,6 @@ $MySql="SELECT logscan.IDutente, logscan.IDoggetto, data,
 		LEFT JOIN personaggi on personaggi.IDutente = logscan.IDutente
 		LEFT JOIN oggetti on oggetti.IDoggetto = logscan.IDoggetto
 		LEFT JOIN professioni on professioni.IDprofessione = personaggi.IDprofessione";
-$Result=mysqli_query($db, $MySql);
-$res=mysqli_fetch_array($Result);
-
-
-
 $Result=mysqli_query($db, $MySql);
 while ( $res=mysqli_fetch_array($Result,MYSQLI_ASSOC) ) {
 	$out1[] = $res;
@@ -45,10 +41,6 @@ $MySql="SELECT T1.nome as nome1, T2.nome as nome2, data, NomePG, CognomePG
 	LEFT JOIN oggetti AS T2 ON T2.IDoggetto = logpaired.IDoggetto2
 	LEFT JOIN personaggi ON personaggi.IDutente = logpaired.IDutente";
 $Result=mysqli_query($db, $MySql);
-$res=mysqli_fetch_array($Result);
-
-
-$Result=mysqli_query($db, $MySql);
 while ( $res=mysqli_fetch_array($Result,MYSQLI_ASSOC) ) {
 	$out2[] = $res;
 }
@@ -58,10 +50,6 @@ $MySql="SELECT logrisposte2.IDutente, logrisposte2.IDoggetto, Risposta, logrispo
 	from logrisposte2 
 	LEFT JOIN personaggi on personaggi.IDutente = logrisposte2.IDutente 
 	LEFT JOIN oggetti on oggetti.IDoggetto = logrisposte2.IDoggetto ";
-$Result=mysqli_query($db, $MySql);
-$res=mysqli_fetch_array($Result);
-
-
 $Result=mysqli_query($db, $MySql);
 while ( $res=mysqli_fetch_array($Result,MYSQLI_ASSOC) ) {
 	$out4[] = $res;

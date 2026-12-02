@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { Listscan, Listpaired , Listrisposte, OggettiService } from '../services/index';
 import { MatCard, MatCardContent, MatCardTitle } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
 })
 export class ListscanComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
   private oggetti = inject(OggettiService);
 
 
@@ -31,11 +32,10 @@ export class ListscanComponent implements OnInit {
     this.loadData();
 
     const channel = new window.BroadcastChannel('my-channel2');
-      channel.addEventListener('message', (event: MessageEvent) => {
-        console.log("Received message from channel 2:", event.data);
-        this.loadData();
+    channel.addEventListener('message', () => {
+      this.loadData();
     });
-      
+    this.destroyRef.onDestroy(() => channel.close());
   }
 
   cleanscan() {

@@ -39,11 +39,11 @@ export class PrestampaComponent implements OnInit {
   protected readonly urlStampa = 'https://www.roma-by-night.it/Castello/wsPHP/stampaoggetti.php';
 
   ngOnInit(): void {
-    this.oggettiService.listoggetti().subscribe({
+    this.oggettiService.listoggettiPrestampa().subscribe({
       next: oggetti => {
-        this.righe.set(oggetti.map(({ ogg }) => ({
-          id: Number(ogg.IDoggetto),
-          nome: ogg.nome,
+        this.righe.set(oggetti.map(oggetto => ({
+          id: Number(oggetto.IDoggetto),
+          nome: oggetto.nome,
           selezionato: false,
           quantita: 1,
         })));

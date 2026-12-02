@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { AuthenticationService } from '../services/index';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 
 import { Status } from '../globals';
@@ -25,7 +25,7 @@ import { MatIcon } from '@angular/material/icon';
     selector: 'app-login',
     templateUrl: './loginmaster.component.html',
     styleUrls: ['./loginmaster.component.css'],
-    imports: [MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
+    imports: [MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton]
 })
 export class LoginmasterComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
@@ -36,7 +36,6 @@ export class LoginmasterComponent implements OnInit {
 
 
   errmsg = '';
-  returnUrl = '';
 
   loginFormGroup = new FormGroup ({
     email: new FormControl('', {

@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProfessioneFormOption, SchedaService, XspecialFormOption } from '../services/index';
-import { Status, Personaggio} from '../globals';
+import { Status } from '../globals';
 import { Router } from '@angular/router';
 import { MatCard, MatCardTitle } from '@angular/material/card';
 import { MatFormField, MatInput, MatError, MatLabel, MatSuffix, MatHint } from '@angular/material/input';
@@ -19,7 +19,6 @@ export class MainComponent implements OnInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private schedaService = inject(SchedaService);
   status = inject(Status);
-  private pg = inject(Personaggio);
   private router = inject(Router);
 
 
