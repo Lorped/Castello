@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Personaggio } from '../globals';
 // import 'rxjs/add/operator/map';
@@ -27,16 +27,16 @@ export class Personaggio {
 
 @Injectable()
 export class PersonaggioService {
+  private http = inject(HttpClient);
 
-  constructor( private http: HttpClient ) { }
 
 
   listpg () {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/listutenti.php' );
+    return this.http.get<Personaggio[]>('https://www.roma-by-night.it/Castello/wsPHP/listutenti.php' );
   }
 
-  inviamessaggio(payload: any) {
-    return this.http.post('https://www.roma-by-night.it/Castello/wsPHP/inviamessaggio.php', payload);
+  inviamessaggio(payload: { messaggio: string; link: string; personaggi: Personaggio[] }) {
+    return this.http.post<unknown>('https://www.roma-by-night.it/Castello/wsPHP/inviamessaggio.php', payload);
   }
 
 }

@@ -1,20 +1,31 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SchedaService } from '../services/index';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ProfessioneFormOption, SchedaService, XspecialFormOption } from '../services/index';
 import { Status, Personaggio} from '../globals';
 import { Router } from '@angular/router';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle } from '@angular/material/card';
+import { MatFormField, MatInput, MatError, MatLabel, MatSuffix, MatHint } from '@angular/material/input';
+import { MatDatepickerInput, MatDatepickerToggle, MatDatepicker } from '@angular/material/datepicker';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-main',
     templateUrl: './main.component.html',
     styleUrls: ['./main.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, FormsModule, ReactiveFormsModule, MatFormField, MatInput, MatError, MatLabel, MatDatepickerInput, MatDatepickerToggle, MatSuffix, MatDatepicker, MatSelect, MatOption, MatHint, MatButton]
 })
 export class MainComponent implements OnInit {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private schedaService = inject(SchedaService);
+  status = inject(Status);
+  private pg = inject(Personaggio);
+  private router = inject(Router);
 
 
-  URLimg: string = 'nopicture.gif';
+
+  URLimg = 'nopicture.gif';
 
   unamePattern = '^[A-Za-zàèìòù \']+$';
   today: number = (new Date()).getFullYear();
@@ -23,8 +34,8 @@ export class MainComponent implements OnInit {
 
   personaggioForm!: FormGroup;
 
-  professioni: any[] = [];
-  xspecial: any[] = [];
+  professioni: ProfessioneFormOption[] = [];
+  xspecial: XspecialFormOption[] = [];
 
   checkbonus = [ 0 , 0 , 0 ];
   checked = 0;
@@ -36,8 +47,6 @@ export class MainComponent implements OnInit {
   maxDate!: Date;
 
   colors = [ "", "", "" ];
-
-  constructor( private schedaService: SchedaService, public status: Status, private pg: Personaggio , private router: Router) { }
 
   ngOnInit() {
 
@@ -70,20 +79,21 @@ export class MainComponent implements OnInit {
     });
 
     this.schedaService.getprofessioni()
-    .subscribe( (data: any) => {
+    .subscribe(data => {
       this.professioni = data;
-
+      this.changeDetectorRef.markForCheck();
     });
 
     this.schedaService.getxspecial()
-    .subscribe( (data: any) => {
+    .subscribe(data => {
       this.xspecial = data;
+      this.changeDetectorRef.markForCheck();
     });
 
   
 
     this.schedaService.getpg()
-    .subscribe( (data: any) => {
+    .subscribe(data => {
 
 
       this.personaggioForm.patchValue({
@@ -95,19 +105,19 @@ export class MainComponent implements OnInit {
         //mmPG: data.mm,
         //ggPG: data.gg,
         xspecPG: data.xspecpg,
-        DataNascita: new Date(data.aaaa, data.mm - 1, data.gg)
+        DataNascita: new Date(Number(data.aaaa), Number(data.mm) - 1, Number(data.gg))
       });
 
       this.URLimg = data.URLimg;
-      this.checkvalue=data.IDbp;
+      this.checkvalue = Number(data.IDbp);
       if (this.checkvalue != 0 ) {
-        let xx = (data.IDbp-1)-3*Math.floor((data.IDbp-1)/3);
+        const xx = (data.IDbp-1)-3*Math.floor((data.IDbp-1)/3);
         this.checkbonus[xx]=1;
         this.colors[xx]="primary";
         this.checked=1;
         this.checkvalue=data.IDbp;
       }
-
+      this.changeDetectorRef.markForCheck();
     });
 
     //console.log(this.specPG);
@@ -115,7 +125,7 @@ export class MainComponent implements OnInit {
   }
 
   onChanges(): void {
-    this.personaggioForm.get('profPG')?.valueChanges.subscribe(val => {
+    this.personaggioForm.get('profPG')?.valueChanges.subscribe(() => {
 
       //console.log("here");
 
@@ -157,18 +167,22 @@ export class MainComponent implements OnInit {
 
 
 
-  fileChange(event: any) {
-    const files: FileList = event.target.files;
+  fileChange(event: Event) {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) {
+      return;
+    }
 
-    if (files.length > 0) {
-      const fileToUpload = files[0];
+    const fileToUpload = target.files?.[0];
+    if (fileToUpload) {
 
       this.schedaService.putavatar(fileToUpload)
-      .subscribe(res => {
+      .subscribe(() => {
           this.schedaService.getpg()
-          .subscribe( (data: any) => {
+          .subscribe(data => {
             const xx = Date.now();
             this.URLimg = data.URLimg+'?'+xx;
+            this.changeDetectorRef.markForCheck();
           });
       }, error => {
         console.log(error);
@@ -181,21 +195,22 @@ export class MainComponent implements OnInit {
     if (this.specPG.value == 17 ) {  /*** studente ***/
       xpg = this.xspecPG.value;
     }
-    var aaaa = this.DataNascita.value.getFullYear();
-    var mm = this.DataNascita.value.getMonth() + 1;
-    var gg = this.DataNascita.value.getDate();
+    const aaaa = this.DataNascita.value.getFullYear();
+    const mm = this.DataNascita.value.getMonth() + 1;
+    const gg = this.DataNascita.value.getDate();
     this.schedaService.updatepg(this.NomePG.value, this.CognomePG.value, this.profPG.value, this.specPG.value, this.checkvalue, aaaa, mm, gg , xpg)
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.personaggioForm.markAsPristine();
       this.changecheck=0;
+      this.changeDetectorRef.markForCheck();
     });
   }
 
   getbonus (p: number, s: number) {
 
-    for ( let i = 0; i < this.professioni[p].spec.length ; i++ ) {
-      if ( this.professioni[p].spec[i].IDspecial==s) {
-        return this.professioni[p].spec[i].bonus;
+    for (const special of this.professioni[p].spec) {
+      if (special.IDspecial === s) {
+        return special.bonus;
       }
     }
     return this.professioni[p].spec[0].bonus;

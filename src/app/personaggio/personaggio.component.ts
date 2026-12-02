@@ -1,26 +1,30 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SchedaService } from '../services/scheda.service';
 import { Personaggio } from '../globals';
 import { Listscan, Listpaired, Listmagie, Listmagiex } from '../services/oggetti.service';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatDivider } from '@angular/material/divider';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-personaggio',
     templateUrl: './personaggio.component.html',
     styleUrls: ['./personaggio.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink, DatePipe]
 })
 export class PersonaggioComponent implements OnInit {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private schedaService = inject(SchedaService);
+  private route = inject(ActivatedRoute);
+
 
   pgcorrente = new Personaggio;
-  scancorrenti: Array<Listscan> = [];
-  paircorrenti: Array<Listpaired> = [];
-   magie: Array<Listmagie> = [];
-   magielanciate: Array<Listmagiex> = [];
-
-  constructor( private schedaService: SchedaService,
-      private route: ActivatedRoute, ) { }
+  scancorrenti: Listscan[] = [];
+  paircorrenti: Listpaired[] = [];
+   magie: Listmagie[] = [];
+   magielanciate: Listmagiex[] = [];
 
   ngOnInit() {
 
@@ -30,7 +34,7 @@ export class PersonaggioComponent implements OnInit {
     this.pgcorrente.URLimg="nopicture.gif";
 
     this.schedaService.getpgbyID( id)
-    .subscribe( (data: any) => {
+    .subscribe(data => {
 
       this.pgcorrente = data.pg;
       this.scancorrenti = data.scan;
@@ -46,6 +50,7 @@ export class PersonaggioComponent implements OnInit {
       //console.log(this.paircorrenti);
       if (Number(this.pgcorrente.gg) < 10) { this.pgcorrente.gg = '0'+this.pgcorrente.gg; }
       if (Number(this.pgcorrente.mm) < 10) { this.pgcorrente.mm = '0'+this.pgcorrente.mm; }
+      this.changeDetectorRef.markForCheck();
 
     });
 
@@ -53,39 +58,45 @@ export class PersonaggioComponent implements OnInit {
 
   menosan() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'S', '-1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.Sanita = this.pgcorrente.Sanita - 1;
+      this.changeDetectorRef.markForCheck();
     });
   }
   piusan() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'S', '1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.Sanita = this.pgcorrente.Sanita + 1;
+      this.changeDetectorRef.markForCheck();
     });
   }
   menomiti() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'M', '-1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.Miti = this.pgcorrente.Miti - 1;
+      this.changeDetectorRef.markForCheck();
     });
   }
   piumiti() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'M', '1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.Miti = this.pgcorrente.Miti + 1;
       if (this.pgcorrente.Miti + this.pgcorrente.Sanita > 10 ) { this.pgcorrente.Sanita-- ; }
+      this.changeDetectorRef.markForCheck();
     });
   }
   menoPF() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'P', '-1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.PF = this.pgcorrente.PF - 1;
+      this.changeDetectorRef.markForCheck();
     });
   }
   piuPF() {
     this.schedaService.changesm( this.pgcorrente.IDutente , 'P', '1')
-    .subscribe( (data: any) => {
+    .subscribe(() => {
       this.pgcorrente.PF = this.pgcorrente.PF + 1;
+      this.changeDetectorRef.markForCheck();
     });
   }
 

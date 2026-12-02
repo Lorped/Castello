@@ -30,10 +30,10 @@
 
 
 
-              <form name="loginForm" (ngSubmit)="doLogin()" #loginForm="ngForm"  >
+              <form [formGroup]="loginFormGroup" (ngSubmit)="doLogin()">
 
                 <mat-form-field class="full">
-                  <input  name="email" type="email" matInput [(ngModel)]="loginCredentials.email" placeholder="Indirizzo Email" [formControl]="loginFormGroup.controls.email" >
+                  <input name="email" type="email" matInput formControlName="email" placeholder="Indirizzo Email">
                   @if (loginFormGroup.controls.email.hasError('email') && !loginFormGroup.controls.email.hasError('required')) {
                     <ng-container>
                       <mat-error>
@@ -51,7 +51,7 @@
                 </mat-form-field>
 
                 <mat-form-field class="full">
-                  <input  name="password" [type]="hide ? 'password' : 'text'" matInput [(ngModel)]="loginCredentials.password" placeholder="Password" [formControl]="loginFormGroup.controls.password" >
+                  <input name="password" [type]="hide ? 'password' : 'text'" matInput formControlName="password" placeholder="Password">
                   <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility($event)" [attr.aria-label]="hide ? 'Mostra password' : 'Nascondi password'" [attr.aria-pressed]="hide">
                     <mat-icon class="white">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
                   </button>

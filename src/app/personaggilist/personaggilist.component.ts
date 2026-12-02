@@ -1,18 +1,28 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import {  PersonaggioService } from '../services/index';
 import { Personaggio } from '../globals';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { MatButton } from '@angular/material/button';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { MatDivider } from '@angular/material/divider';
+import { FormsModule } from '@angular/forms';
+import { MatFormField, MatLabel, MatInput, MatHint } from '@angular/material/input';
 
 @Component({
     selector: 'app-personaggilist',
     templateUrl: './personaggilist.component.html',
     styleUrls: ['./personaggilist.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatCheckbox, MatButton, NgClass, RouterLink, MatDivider, FormsModule, MatFormField, MatLabel, MatInput, MatHint]
 })
 export class PersonaggilistComponent implements OnInit {
+  private personaggi = inject(PersonaggioService);
 
-  listapg: Array<Personaggio> = [];
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+
+  listapg: Personaggio[] = [];
   order = 1;
   propertyName = '';
 
@@ -22,17 +32,16 @@ export class PersonaggilistComponent implements OnInit {
   messaggio = '';
   link = '';
 
-  constructor( private personaggi: PersonaggioService ) { }
-
   ngOnInit() {
     this.personaggi.listpg()
-      .subscribe( (res: any) => {
+      .subscribe(res => {
         //console.log(res);
         this.listapg = res;
 
-        for (let i = 0; i < this.listapg.length; i++) {
-          this.listapg[i].selected = false;
+        for (const personaggio of this.listapg) {
+          personaggio.selected = false;
         }
+        this.changeDetectorRef.markForCheck();
       });
   }
   sortBy ( prop: keyof Personaggio) {
@@ -54,8 +63,8 @@ export class PersonaggilistComponent implements OnInit {
     if (item.selected) {
       this.partialChecked = false;
       this.allchecked = true;
-      for (let i = 0; i < this.listapg.length; i++) {
-        if (!this.listapg[i].selected) {
+      for (const personaggio of this.listapg) {
+        if (!personaggio.selected) {
           this.partialChecked = true;
           this.allchecked = false;
           break;
@@ -64,8 +73,8 @@ export class PersonaggilistComponent implements OnInit {
     } else {
       this.allchecked = false;
       this.partialChecked = false;
-        for (let i = 0; i < this.listapg.length; i++) {
-        if (this.listapg[i].selected) {
+        for (const personaggio of this.listapg) {
+        if (personaggio.selected) {
           this.partialChecked = true;
           break;
         }
@@ -76,8 +85,8 @@ export class PersonaggilistComponent implements OnInit {
     this.allchecked = !this.allchecked;
     this.partialChecked = false;
 
-    for (let i = 0; i < this.listapg.length; i++) {
-      this.listapg[i].selected = this.allchecked;
+    for (const personaggio of this.listapg) {
+      personaggio.selected = this.allchecked;
     }
   }
 
@@ -106,6 +115,7 @@ export class PersonaggilistComponent implements OnInit {
         this.allchecked = false;
         this.partialChecked = false;
         this.listapg.forEach(item => item.selected = false);
+        this.changeDetectorRef.markForCheck();
       }, error => {
         console.error('Errore durante l\'invio del messaggio:', error);
       });

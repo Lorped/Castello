@@ -1,19 +1,19 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
 
 @Component({
     selector: 'app-master',
     templateUrl: './master.component.html',
     styleUrls: ['./master.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatButton]
 })
-export class MasterComponent implements OnInit {
+export class MasterComponent {
+  private router = inject(Router);
 
-  constructor(private router: Router) { }
 
-  ngOnInit() {
-  }
 
   gotostat() {
     this.router.navigate(['stat']);

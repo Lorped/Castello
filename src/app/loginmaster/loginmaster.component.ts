@@ -1,10 +1,10 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { AuthenticationService } from '../services/index';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 
 import { Status } from '../globals';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
 // import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 // import { getMessaging, } from '@angular/fire/messaging';
@@ -15,46 +15,54 @@ import { getMessaging , getToken , onMessage} from 'firebase/messaging';
 
 import { environment } from "../../environments/environment";
 import { HttpClient } from '@angular/common/http';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatInput, MatError, MatSuffix } from '@angular/material/input';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 
 @Component({
     selector: 'app-login',
     templateUrl: './loginmaster.component.html',
     styleUrls: ['./loginmaster.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
 })
 export class LoginmasterComponent implements OnInit {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private authenticationService = inject(AuthenticationService);
+  private router = inject(Router);
+  private status = inject(Status);
+  http = inject(HttpClient);
 
-  loginCredentials = { email: '' , password: '' };
+
   errmsg = '';
-  returnUrl: string = '';
+  returnUrl = '';
 
   loginFormGroup = new FormGroup ({
-    email: new FormControl('', [
-      Validators.required,
-      Validators.email
-    ]),
-    password: new FormControl('', [
-      Validators.required
-    ]),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
   });
 
   hide = true;
-
-  //constructor (private authenticationService: AuthenticationService, private router: Router , private status: Status, private mesg: AngularFireMessaging,public http: HttpClient ,) { }
-  constructor (private authenticationService: AuthenticationService, private router: Router , private status: Status, public http: HttpClient ,) { }
 
   ngOnInit() {
     this.authenticationService.logout();
   }
 
   doLogin() {
-    this.authenticationService.loginmaster(this.loginCredentials.email, this.loginCredentials.password)
+    const { email, password } = this.loginFormGroup.getRawValue();
+    this.authenticationService.loginmaster(email, password)
       .subscribe(
         data => {
-          this.status.IDutente = data.IDutente;
-          sessionStorage.setItem('CastelloMaster', data.IDutente);
+          this.status.IDutente = Number(data[0].IDutente);
+          sessionStorage.setItem('CastelloMaster', String(data[0].IDutente));
 
           /***
           provideFirebaseApp(() => initializeApp(environment.firebase));
@@ -75,8 +83,8 @@ export class LoginmasterComponent implements OnInit {
                 if (currentToken) {
                   console.log("Current token:", currentToken);
 
-                  let updateurl = 'https://www.roma-by-night.it/Castello/wsPHPapp/updateid.php?userid=0'+'&id='+currentToken;
-                  this.http.get(updateurl).subscribe(res =>  {
+                  const updateurl = 'https://www.roma-by-night.it/Castello/wsPHPapp/updateid.php?userid=0'+'&id='+currentToken;
+                  this.http.get(updateurl).subscribe(() =>  {
 
                     console.log("Token updated on server:");
 
@@ -123,7 +131,7 @@ export class LoginmasterComponent implements OnInit {
           } else {
             this.errmsg = "Server Error";
           }
-          
+          this.changeDetectorRef.markForCheck();
         });
   }
 

@@ -37,28 +37,28 @@
               <div class="col-3 all margin-top-8">
                 <button mat-raised-button color="accent" class="full" (click)="sortBy('NomePG')">Nome
                   @if (propertyName === 'NomePG') {
-                    <span class="sortorder" [ngClass]="{reverse: order == 1}"></span>
+                    <span class="sortorder" [ngClass]="{reverse: order === 1}"></span>
                   }
                 </button>
               </div>
               <div class="col-2 all margin-top-8">
                 <button mat-raised-button color="accent" class="full" (click)="sortBy('nomeprofessione')">Professione
                   @if (propertyName === 'nomeprofessione') {
-                    <span class="sortorder" [ngClass]="{reverse: order == 1}"></span>
+                    <span class="sortorder" [ngClass]="{reverse: order === 1}"></span>
                   }
                 </button>
               </div>
               <div class="col-2 all margin-top-8">
                 <button mat-raised-button color="accent" class="full" (click)="sortBy('nomespecial')">Specialità
                   @if (propertyName === 'nomespecial') {
-                    <span class="sortorder" [ngClass]="{reverse: order == 1}"></span>
+                    <span class="sortorder" [ngClass]="{reverse: order === 1}"></span>
                   }
                 </button>
               </div>
               <div class="col-1 all margin-top-8">
                 <button mat-raised-button color="accent" class="full" (click)="sortBy('gruppo')">Gruppo
                   @if (propertyName === 'gruppo') {
-                    <span class="sortorder" [ngClass]="{reverse: order == 1}"></span>
+                    <span class="sortorder" [ngClass]="{reverse: order === 1}"></span>
                   }
                 </button>
               </div>
@@ -114,7 +114,7 @@
               </mat-form-field>
             </div>
             <div class="col-1">
-              <button mat-raised-button color="primary" [disabled]="!msgForm.valid || (allchecked==false && partialChecked==false)" (click)="inviamessaggio()">Invia</button>
+              <button mat-raised-button color="primary" [disabled]="!msgForm.valid || (!allchecked && !partialChecked)" (click)="inviamessaggio()">Invia</button>
             </div>
           </div>
         </form>

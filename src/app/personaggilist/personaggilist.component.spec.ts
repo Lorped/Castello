@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PersonaggilistComponent } from './personaggilist.component';
 
@@ -6,12 +6,11 @@ describe('PersonaggilistComponent', () => {
   let component: PersonaggilistComponent;
   let fixture: ComponentFixture<PersonaggilistComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ PersonaggilistComponent ]
-    })
-    .compileComponents();
-  }));
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [PersonaggilistComponent],
+    }).compileComponents();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PersonaggilistComponent);

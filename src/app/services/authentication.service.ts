@@ -1,21 +1,25 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 // import 'rxjs/add/operator/map' ;
+
+export interface LoginResponse {
+  IDutente: number | string;
+}
 
 
 @Injectable()
 export class AuthenticationService {
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) { }
 
   login(email: string, password: string) {
-    return this.http.post<any>('https://www.roma-by-night.it/Castello/wsPHP/login.php', {
+    return this.http.post<LoginResponse[]>('https://www.roma-by-night.it/Castello/wsPHP/login.php', {
       email: email,
       password: password
     });
   }
   loginmaster(email: string, password: string) {
-    return this.http.post<any>('https://www.roma-by-night.it/Castello/wsPHP/loginmaster.php', {
+    return this.http.post<LoginResponse[]>('https://www.roma-by-night.it/Castello/wsPHP/loginmaster.php', {
       email: email,
       password: password
     });

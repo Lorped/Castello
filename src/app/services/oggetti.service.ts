@@ -1,6 +1,33 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 // import 'rxjs/add/operator/map';
+
+export interface ProfessioneEffettoOption {
+  IDprofessione: number;
+  nomeprofessione: string;
+}
+
+export interface SpecialEffettoOption {
+  IDspecial: number;
+  nomespecial: string;
+}
+
+export interface BpEffettoOption {
+  IDbp: number;
+  descbp: string;
+}
+
+export interface OggettoPairOption {
+  IDoggetto: number;
+  nome: string;
+}
+
+export interface ListscanResponse {
+  scan: Listscan[];
+  paired: Listpaired[];
+  risposte: Listrisposte[];
+  enigmi: Listrisposte[];
+}
 
 
 export class Paired  {
@@ -72,8 +99,8 @@ export class Oggetto {
     password: '',
     passwdok: ''
   };
- eff: Array <Effetti> = [];
- pair: Array<Paired> = [];
+ eff: Effetti[] = [];
+ pair: Paired[] = [];
 };
 
 export class Magia {
@@ -134,20 +161,20 @@ export class Listrisposte {
 
 @Injectable()
 export class OggettiService {
+  private http = inject(HttpClient);
 
-  constructor( private http: HttpClient ) { }
 
 
   listoggetti () {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php' );
+    return this.http.get<Oggetto[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php' );
   }
 
   listmagie () {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getmagie.php' );
+    return this.http.get<Magia[]>('https://www.roma-by-night.it/Castello/wsPHP/getmagie.php' );
   }
 
   getoggetto (id: number) {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php?id=' + id );
+    return this.http.get<Oggetto[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggetti.php?id=' + id );
   }
 
   canceffetto (id: number) {
@@ -257,24 +284,24 @@ export class OggettiService {
   }
 
   getprofessionieff (id: number) {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getprofessionieff.php?id=' + id );
+    return this.http.get<ProfessioneEffettoOption[]>('https://www.roma-by-night.it/Castello/wsPHP/getprofessionieff.php?id=' + id );
   }
   getspecialeff (id: number) {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getspecialeff.php?id=' + id );
+    return this.http.get<SpecialEffettoOption[]>('https://www.roma-by-night.it/Castello/wsPHP/getspecialeff.php?id=' + id );
   }
   getbpeff (id: number) {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getbpeff.php?id=' + id );
+    return this.http.get<BpEffettoOption[]>('https://www.roma-by-night.it/Castello/wsPHP/getbpeff.php?id=' + id );
   }
 
   getoggettipair (id: number) {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/getoggettipair.php?id=' + id );
+    return this.http.get<OggettoPairOption[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggettipair.php?id=' + id );
   }
 
   listscan () {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/listscan.php' );
+    return this.http.get<ListscanResponse>('https://www.roma-by-night.it/Castello/wsPHP/listscan.php' );
   }
 
   cleanscan () {
-    return this.http.get('https://www.roma-by-night.it/Castello/wsPHP/cleanscan.php' );
+    return this.http.get<unknown>('https://www.roma-by-night.it/Castello/wsPHP/cleanscan.php' );
   }
 }

@@ -1,33 +1,43 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import { Statistica } from '../globals';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatDivider } from '@angular/material/divider';
+
+interface StatResponse {
+  registrati: number | string;
+  iscritti: number | string;
+  stat: Statistica[];
+}
 
 @Component({
     selector: 'app-stat',
     templateUrl: './stat.component.html',
     styleUrls: ['./stat.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatDivider, RouterLink]
 })
 
 
 
 export class StatComponent implements OnInit {
+  private http = inject(HttpClient);
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
-  stat: Array<Statistica> = [];
+
+  stat: Statistica[] = [];
   registrati = 0;
   iscritti = 0;
 
-  constructor(private http: HttpClient) { }
-
   ngOnInit() {
-    this.http.get('https://www.roma-by-night.it/Castello/wsPHP/stat.php' )
-    .subscribe ( (res: any) => {
-      this.registrati = res.registrati;
-      this.iscritti = res.iscritti;
+    this.http.get<StatResponse>('https://www.roma-by-night.it/Castello/wsPHP/stat.php' )
+    .subscribe(res => {
+      this.registrati = Number(res.registrati);
+      this.iscritti = Number(res.iscritti);
       this.stat=res.stat;
+      this.changeDetectorRef.markForCheck();
     });
   }
 

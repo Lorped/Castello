@@ -1,32 +1,38 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Listscan, Listpaired , Listrisposte, OggettiService } from '../services/index';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardContent, MatCardTitle } from '@angular/material/card';
+import { MatDivider } from '@angular/material/divider';
+import { MatButton } from '@angular/material/button';
+import { NgClass, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-listscan',
     templateUrl: './listscan.component.html',
     styleUrls: ['./listscan.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardContent, MatCardTitle, MatDivider, MatButton, NgClass, RouterLink, DatePipe]
 })
 export class ListscanComponent implements OnInit {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private oggetti = inject(OggettiService);
 
-  listascan: Array<Listscan> = [];
-  listapaired: Array<Listpaired> = [];
-  listrisposte: Array<Listrisposte> = [];
-  listenigmi: Array<Listrisposte> = [];
+
+  listascan: Listscan[] = [];
+  listapaired: Listpaired[] = [];
+  listrisposte: Listrisposte[] = [];
+  listenigmi: Listrisposte[] = [];
   order = 1;
   propertyName = '';
   propertyName2 = '';
   propertyName3 = '';
   propertyName4 = '';
 
-  constructor( private oggetti: OggettiService ) { }
-
   ngOnInit() {
     this.loadData();
 
     const channel = new window.BroadcastChannel('my-channel2');
-      channel.addEventListener('message', (event: any) => {
+      channel.addEventListener('message', (event: MessageEvent) => {
         console.log("Received message from channel 2:", event.data);
         this.loadData();
     });
@@ -35,7 +41,7 @@ export class ListscanComponent implements OnInit {
 
   cleanscan() {
     this.oggetti.cleanscan()
-      .subscribe( (res: any) => {
+      .subscribe(res => {
         console.log("Cleanscan response:", res);
         this.loadData();
       });
@@ -43,7 +49,7 @@ export class ListscanComponent implements OnInit {
 
   loadData() {
     this.oggetti.listscan()
-      .subscribe( (res: any) => {
+      .subscribe(res => {
         // console.log(res);
         this.listascan = res.scan;
         this.listapaired = res.paired;
@@ -55,11 +61,12 @@ export class ListscanComponent implements OnInit {
         this.listapaired.forEach(element => {
           // Do something with each element
           if (element.nome1 > element.nome2) {
-            let x = element.nome1;
+            const x = element.nome1;
             element.nome1 = element.nome2;
             element.nome2 = x;
           }
         });
+        this.changeDetectorRef.markForCheck();
       });
 
   }

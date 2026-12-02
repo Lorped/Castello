@@ -30,7 +30,7 @@
             <div class="col-2" >
               <div class="img-overlay alc">
                 <label for="avatar">
-                  <img src="assets/{{URLimg}}" width="180px">
+                  <img src="assets/{{URLimg}}" width="180px" alt="Ritratto del personaggio">
                   <!-- <img src="assets/{{URLimg}}" style="padding-left: 13px;padding-bottom: 0px;margin-top: -5px;" class="avatar"> -->
                   <div class="overlay">
                     <span class="text-overlay fa fa-upload" ></span>
@@ -147,7 +147,7 @@
                         @if (specPG.value>0) {
                           <div>BONUS: {{getbonus(profPG.value-1,specPG.value) }} </div>
                         }
-                        @if (specPG.value==0) {
+                        @if (specPG.value === 0) {
                           <div>&nbsp;</div>
                         }
                         @if (specPG.invalid && (specPG.dirty || specPG.touched) && specPG.hasError('required')) {<ng-container><mat-error>Scegliere la specializzazione</mat-error></ng-container>}
@@ -156,7 +156,7 @@
                   }
                 </div>
 
-                @if (specPG.value==17) {
+                @if (specPG.value === 17) {
                   <div class=" row white">
                     <div class="col-6">
                       Bonus a scelta
@@ -168,7 +168,7 @@
                             <mat-option [value]="i.IDspecialx">{{i.xbonus}}</mat-option>
                           }
                         </mat-select>
-                        @if (xspecPG.value==0 && specPG.value==17) {<ng-container><mat-error>Scegliere il bonus speciale</mat-error></ng-container>}
+                        @if (xspecPG.value === 0 && specPG.value === 17) {<ng-container><mat-error>Scegliere il bonus speciale</mat-error></ng-container>}
                       </mat-form-field>
                     </div>
                   </div>
@@ -181,7 +181,7 @@
                 <div class=" row " >
                   <div class="col-2">&nbsp;</div>
                   <div class="col-8">
-                    <button mat-raised-button color="primary" class="full" [disabled]="!formDir.form.valid || (checked==0)  || (xspecPG.value == '' && specPG.value==17) || (formDir.form.pristine && changecheck==0)" (click)="updatepg()">Aggiorna</button>
+                    <button mat-raised-button color="primary" class="full" [disabled]="!formDir.form.valid || (checked === 0)  || (xspecPG.value === '' && specPG.value === 17) || (formDir.form.pristine && changecheck === 0)" (click)="updatepg()">Aggiorna</button>
                   </div>
                 </div>
                 <p>

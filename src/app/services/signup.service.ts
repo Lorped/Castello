@@ -1,24 +1,26 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import {map} from 'rxjs/operators';
+
+interface CheckEmailResponse {
+  res: string;
+}
 
 
 @Injectable()
 export class SignupService {
-  constructor(private http: HttpClient) {}
+  private http = inject(HttpClient);
+
 
   checkEmail (email: string) {
-    interface Ares {
-      res: string;
-    }
     return this.http
-      .get('https://www.roma-by-night.it/Castello/wsPHP/checkemail.php?email=' + email)
-      .pipe( map( (data: any) => data.res ));
+      .get<CheckEmailResponse>('https://www.roma-by-night.it/Castello/wsPHP/checkemail.php?email=' + email)
+      .pipe(map(data => data.res));
   }
 
 
-  sendregistra (myobj: any) {
-      return this.http.post<any>('https://www.roma-by-night.it/Castello/wsPHP/sendregistra.php', {
+  sendregistra (myobj: Record<string, unknown>) {
+      return this.http.post<unknown>('https://www.roma-by-night.it/Castello/wsPHP/sendregistra.php', {
         myobj: myobj
       });
   }

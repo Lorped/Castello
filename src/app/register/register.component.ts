@@ -1,17 +1,25 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { FormControl, FormGroup, Validators, AbstractControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SignupService } from '../services/signup.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatLabel, MatInput, MatError, MatSuffix } from '@angular/material/input';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatCheckbox } from '@angular/material/checkbox';
 
 @Component({
     selector: 'app-register',
     templateUrl: './register.component.html',
     styleUrls: ['./register.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatError, MatIconButton, MatSuffix, MatIcon, MatCheckbox, MatButton, RouterLink]
 })
 export class RegisterComponent implements OnInit {
+  private signupService = inject(SignupService);
+  private router = inject(Router);
+
 
 
   accetta = '';
@@ -19,8 +27,6 @@ export class RegisterComponent implements OnInit {
   registrationForm!: FormGroup;
 
   hide = true;
-
-  constructor( private signupService: SignupService , private router: Router  ) { }
 
   ngOnInit() {
 
@@ -93,7 +99,7 @@ export class RegisterComponent implements OnInit {
     };
 
     this.signupService.sendregistra(myobj)
-    .subscribe( res => {
+    .subscribe(() => {
       this.router.navigate(['']);
     });
   }

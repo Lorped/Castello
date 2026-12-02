@@ -1,25 +1,22 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 
 import { Status } from './globals';
+import { RouterOutlet } from '@angular/router';
 
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [RouterOutlet]
 })
 
 
-export class AppComponent implements OnInit {
+export class AppComponent {
+  status = inject(Status);
+
   title = 'Il Castello della Follia';
-
-
-  constructor( public status: Status ) { }
-
-  ngOnInit() {}
 
   toggleMenu() {
     this.status.menuState = this.status.menuState === 'out' ? 'in' : 'out';

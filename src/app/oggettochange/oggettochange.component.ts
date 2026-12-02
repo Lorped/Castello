@@ -1,43 +1,40 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { Oggetto, OggettiService } from '../services/index';
+import { ChangeDetectorRef, Component, OnInit, ViewChild, inject } from '@angular/core';
+import {
+  BpEffettoOption,
+  Oggetto,
+  OggettoPairOption,
+  OggettiService,
+  ProfessioneEffettoOption,
+  SpecialEffettoOption,
+} from '../services/index';
 import { SchedaService } from '../services/index';
-import { ActivatedRoute } from '@angular/router';
-import { NgForm } from '@angular/forms';
-
-interface ProfessioneOption {
-  IDprofessione: number;
-  nomeprofessione: string;
-}
-
-interface SpecialOption {
-  IDspecial: number;
-  nomespecial: string;
-}
-
-interface BpOption {
-  IDbp: number;
-  descbp: string;
-}
-
-interface OggettipairOption {
-  IDoggetto: number;
-  nome: string;
-}
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { NgForm, FormsModule } from '@angular/forms';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatInput } from '@angular/material/input';
+import { MatButton } from '@angular/material/button';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
     selector: 'app-oggettochange',
     templateUrl: './oggettochange.component.html',
     styleUrls: ['./oggettochange.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, FormsModule, MatFormField, MatInput, MatButton, MatSelect, MatOption, MatSlideToggle, RouterLink]
 })
 export class OggettochangeComponent implements OnInit {
+private readonly changeDetectorRef = inject(ChangeDetectorRef);
+private oggettiService = inject(OggettiService);
+private route = inject(ActivatedRoute);
+private scheda = inject(SchedaService);
+
 @ViewChild('oggettoForm', { static: true }) oggettoForm!: NgForm;
 
   oggetto!: Oggetto;
-  professioni: ProfessioneOption[] = [];
-  special: SpecialOption[] = [];
-  bp: BpOption[] = [];
+  professioni: ProfessioneEffettoOption[] = [];
+  special: SpecialEffettoOption[] = [];
+  bp: BpEffettoOption[] = [];
 
   neweffsan = 0 ;
   neweffmiti = 0 ;
@@ -59,7 +56,7 @@ export class OggettochangeComponent implements OnInit {
   neweffdescrizionebp = '';
 
 
-  oggettipair: OggettipairOption[] = [];
+  oggettipair: OggettoPairOption[] = [];
 
   newpairsan = 0 ;
   newpairmiti = 0 ;
@@ -84,9 +81,6 @@ export class OggettochangeComponent implements OnInit {
   newpassword = '';
   newpasswdok = '';
 
-
-  constructor( private oggettiService: OggettiService, private route: ActivatedRoute, private scheda: SchedaService) { }
-
   private getRouteId(): number {
     const idParam = this.route.snapshot.paramMap.get('id');
     return Number(idParam ?? 0);
@@ -105,8 +99,9 @@ export class OggettochangeComponent implements OnInit {
     const id = this.getRouteId();
 
       this.oggettiService.getprofessionieff( id)
-      .subscribe( (data: any) => {
+      .subscribe(data => {
         this.professioni = data;
+        this.changeDetectorRef.markForCheck();
       });
   }
 
@@ -114,8 +109,9 @@ export class OggettochangeComponent implements OnInit {
     const id = this.getRouteId();
 
       this.oggettiService.getspecialeff( id)
-      .subscribe( (data: any) => {
+      .subscribe(data => {
         this.special = data;
+        this.changeDetectorRef.markForCheck();
       });
   }
 
@@ -123,8 +119,9 @@ export class OggettochangeComponent implements OnInit {
     const id = this.getRouteId();
 
       this.oggettiService.getbpeff( id)
-      .subscribe( (data: any) => {
+      .subscribe(data => {
         this.bp = data;
+        this.changeDetectorRef.markForCheck();
       });
   }
 
@@ -132,8 +129,9 @@ export class OggettochangeComponent implements OnInit {
     const id = this.getRouteId();
 
       this.oggettiService.getoggettipair( id)
-      .subscribe( (data: any) => {
+      .subscribe(data => {
         this.oggettipair = data;
+        this.changeDetectorRef.markForCheck();
       });
   }
 
@@ -141,7 +139,7 @@ export class OggettochangeComponent implements OnInit {
   getOggetto(): void {
     const id = this.getRouteId();
     this.oggettiService.getoggetto(id)
-      .subscribe( (res:any) => {
+      .subscribe(res => {
         this.oggetto = res[0];
 
         this.oggetto.ogg.flagdomanda = Number(this.oggetto.ogg.flagdomanda);
@@ -165,6 +163,7 @@ export class OggettochangeComponent implements OnInit {
 
         console.log(this.newflagdomanda);
         console.log(this.newflagpassword);
+        this.changeDetectorRef.markForCheck();
       });
   }
 
@@ -172,7 +171,7 @@ export class OggettochangeComponent implements OnInit {
 
     if (this.neweffselect != 0 ) {
       this.oggettiService.addeffetto(this.oggetto.ogg.IDoggetto, this.neweffselect, this.neweffdescrizione, this.neweffsan, this.neweffmiti, this.neweffpf )
-      .subscribe( res => {
+      .subscribe(() => {
         this.neweffsan = 0 ;
         this.neweffmiti = 0 ;
         this.neweffpf = 0 ;
@@ -182,12 +181,13 @@ export class OggettochangeComponent implements OnInit {
         this.getProfessioni();
         this.oggettoForm.form.markAsPristine();
         this.oggettoForm.form.markAsUntouched();
+        this.changeDetectorRef.markForCheck();
       });
     }
 
     if (this.neweffselectspec != 0 ) {
       this.oggettiService.addeffettospec(this.oggetto.ogg.IDoggetto, this.neweffselectspec, this.neweffdescrizionespec, this.neweffsanspec, this.neweffmitispec, this.neweffpfspec )
-      .subscribe( res => {
+      .subscribe(() => {
         this.neweffsanspec = 0 ;
         this.neweffmitispec = 0 ;
         this.neweffpfspec = 0 ;
@@ -198,12 +198,13 @@ export class OggettochangeComponent implements OnInit {
         this.getSpecial();
         this.oggettoForm.form.markAsPristine();
         this.oggettoForm.form.markAsUntouched();
+        this.changeDetectorRef.markForCheck();
       });
     }
 
     if (this.neweffselectbp != 0 ) {
       this.oggettiService.addeffettobp(this.oggetto.ogg.IDoggetto, this.neweffselectbp, this.neweffdescrizionebp, this.neweffsanbp, this.neweffmitibp, this.neweffpfbp )
-      .subscribe( res => {
+      .subscribe(() => {
         this.neweffsanbp = 0 ;
         this.neweffmitibp = 0 ;
         this.neweffpfbp = 0 ;
@@ -215,13 +216,14 @@ export class OggettochangeComponent implements OnInit {
         this.getBP();
         this.oggettoForm.form.markAsPristine();
         this.oggettoForm.form.markAsUntouched();
+        this.changeDetectorRef.markForCheck();
       });
     }
 
 
     if (this.newpairselect != 0 ) {
       this.oggettiService.addpair(this.oggetto.ogg.IDoggetto, this.newpairselect, this.newpairdescrizione, this.newpairsan, this.newpairmiti, this.newpairpf )
-      .subscribe( res => {
+      .subscribe(() => {
         this.newpairsan = 0 ;
         this.newpairmiti = 0 ;
         this.neweffpf = 0 ;
@@ -231,6 +233,7 @@ export class OggettochangeComponent implements OnInit {
         this.getOggetti();
         this.oggettoForm.form.markAsPristine();
         this.oggettoForm.form.markAsUntouched();
+        this.changeDetectorRef.markForCheck();
       });
     }
 
@@ -255,10 +258,11 @@ if (this.newflagdomanda == false) {
       this.newflagdomanda, this.newdomanda, this.newr1, this.newr2,
       this.newrispsan, this.newrispmiti, this.newrisppf ,
       this.newflagpassword, this.newrichiesta, this.newpassword, this.newpasswdok)
-    .subscribe( (res) => {
+    .subscribe(() => {
       
       this.oggettoForm.form.markAsPristine();
       this.oggettoForm.form.markAsUntouched();
+      this.changeDetectorRef.markForCheck();
     });
 
     //this.oggettoForm.reset();
@@ -270,7 +274,7 @@ if (this.newflagdomanda == false) {
 
   delEff(id: number) {
     this.oggettiService.canceffetto(id)
-    .subscribe( res => {
+    .subscribe(() => {
       this.getOggetto();
       this.getProfessioni();
     });
@@ -278,7 +282,7 @@ if (this.newflagdomanda == false) {
 
   delPair(id: number) {
     this.oggettiService.cancpair(id, this.oggetto.ogg.IDoggetto)
-    .subscribe( res => {
+    .subscribe(() => {
       this.getOggetto();
       this.getOggetti();
     });

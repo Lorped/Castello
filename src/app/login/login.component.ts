@@ -1,37 +1,44 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { AuthenticationService } from '../services/index';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 
 import { Status } from '../globals';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatCard, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatFormField, MatInput, MatError, MatSuffix } from '@angular/material/input';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [MatToolbar, MatCard, MatCardTitle, MatCardContent, MatFormField, MatInput, ReactiveFormsModule, MatError, MatIconButton, MatSuffix, MatIcon, MatButton, RouterLink]
 })
 export class LoginComponent implements OnInit {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private authenticationService = inject(AuthenticationService);
+  private router = inject(Router);
+  private status = inject(Status);
 
-  loginCredentials = { email: '' , password: '' };
+
   errmsg = '';
-  returnUrl: string = '';
+  returnUrl = '';
 
   loginFormGroup = new FormGroup ({
-    email: new FormControl('', [
-      Validators.required,
-      Validators.email
-    ]),
-    password: new FormControl('', [
-      Validators.required
-    ]),
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
   });
 
   hide = true;
-
-  constructor (private authenticationService: AuthenticationService, private router: Router , private status: Status) { }
 
   ngOnInit() {
     this.authenticationService.logout();
@@ -46,12 +53,13 @@ export class LoginComponent implements OnInit {
   }
 
   doLogin() {
-    this.authenticationService.login(this.loginCredentials.email, this.loginCredentials.password)
+    const { email, password } = this.loginFormGroup.getRawValue();
+    this.authenticationService.login(email, password)
       .subscribe(
         data => {
 
-          this.status.IDutente = data[0].IDutente;
-          sessionStorage.setItem('CastelloUser', data[0].IDutente);
+          this.status.IDutente = Number(data[0].IDutente);
+          sessionStorage.setItem('CastelloUser', String(data[0].IDutente));
           this.router.navigate(['main']);
         },
         error => {
@@ -60,7 +68,7 @@ export class LoginComponent implements OnInit {
           } else {
             this.errmsg = "Server Error";
           }
-          
+          this.changeDetectorRef.markForCheck();
         });
   }
 
