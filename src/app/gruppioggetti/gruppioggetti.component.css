@@ -1,0 +1,35 @@
+.container {
+  width: min(80%, 960px);
+  margin: 1em auto;
+}
+
+.full {
+  width: 100%;
+}
+
+.add-object {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+mat-card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+mat-card-title {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 96%;
+  }
+
+  .add-object {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+}

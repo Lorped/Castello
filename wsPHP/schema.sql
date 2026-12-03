@@ -222,9 +222,44 @@ CREATE TABLE `paired` (
 -- --------------------------------------------------------
 
 --
--- Struttura della tabella `personaggi`
+-- Struttura della tabella `gruppi_oggetti`
 --
 
+CREATE TABLE `gruppi_oggetti` (
+  `IDgruppo` int(11) unsigned NOT NULL,
+  `nomegruppo` varchar(150) NOT NULL,
+  `pdescrizione` varchar(1024) NOT NULL,
+  `datacreazione` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `gruppi_oggetti_membri`
+--
+
+CREATE TABLE `gruppi_oggetti_membri` (
+  `IDgruppo` int(11) unsigned NOT NULL,
+  `IDoggetto` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `loggruppi_oggetti`
+--
+
+CREATE TABLE `loggruppi_oggetti` (
+  `IDgruppo` int(11) unsigned NOT NULL,
+  `IDutente` int(11) NOT NULL,
+  `data` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- --------------------------------------------------------
+
+--
+-- Struttura della tabella `personaggi`
+--
 CREATE TABLE `personaggi` (
   `IDutente` int(11) NOT NULL,
   `NomePG` varchar(25) NOT NULL,
@@ -388,6 +423,26 @@ ALTER TABLE `paired`
   ADD UNIQUE KEY `idxoggetti` (`IDoggetto1`,`IDoggetto2`);
 
 --
+-- Indici e relazioni per i gruppi di oggetti
+--
+ALTER TABLE `gruppi_oggetti`
+  ADD PRIMARY KEY (`IDgruppo`);
+
+ALTER TABLE `gruppi_oggetti_membri`
+  ADD PRIMARY KEY (`IDgruppo`,`IDoggetto`),
+  ADD KEY `idx_gruppi_oggetti_membri_oggetto` (`IDoggetto`),
+  ADD CONSTRAINT `fk_gruppi_oggetti_membri_gruppo`
+    FOREIGN KEY (`IDgruppo`) REFERENCES `gruppi_oggetti` (`IDgruppo`)
+    ON DELETE CASCADE;
+
+ALTER TABLE `loggruppi_oggetti`
+  ADD PRIMARY KEY (`IDgruppo`,`IDutente`),
+  ADD KEY `idx_loggruppi_oggetti_utente` (`IDutente`),
+  ADD CONSTRAINT `fk_loggruppi_oggetti_gruppo`
+    FOREIGN KEY (`IDgruppo`) REFERENCES `gruppi_oggetti` (`IDgruppo`)
+    ON DELETE CASCADE;
+
+--
 -- Indici per le tabelle `personaggi`
 --
 ALTER TABLE `personaggi`
@@ -456,6 +511,12 @@ ALTER TABLE `messaggi`
 --
 ALTER TABLE `oggetti`
   MODIFY `IDoggetto` int(11) NOT NULL auto_increment;
+
+--
+-- AUTO_INCREMENT per la tabella `gruppi_oggetti`
+--
+ALTER TABLE `gruppi_oggetti`
+  MODIFY `IDgruppo` int(11) unsigned NOT NULL auto_increment;
 
 --
 -- AUTO_INCREMENT per la tabella `professioni`

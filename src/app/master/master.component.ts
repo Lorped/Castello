@@ -20,6 +20,9 @@ export class MasterComponent {
   gotooggetti() {
     this.router.navigate(['oggettilist']);
   }
+  gotogruppioggetti() {
+    this.router.navigate(['gruppioggetti']);
+  }
   gotomagie() {
     this.router.navigate(['magielist']);
   }

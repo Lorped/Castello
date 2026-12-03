@@ -13,7 +13,9 @@ export class AuthenticationService {
   private readonly loggedIn = signal(
     sessionStorage.getItem('CastelloUser') !== null || sessionStorage.getItem('CastelloMaster') !== null
   );
+  private readonly masterLoggedIn = signal(sessionStorage.getItem('CastelloMaster') !== null);
   readonly isLoggedIn = this.loggedIn.asReadonly();
+  readonly isMasterLoggedIn = this.masterLoggedIn.asReadonly();
 
 
   login(email: string, password: string) {
@@ -30,8 +32,10 @@ export class AuthenticationService {
   }
 
   startSession(role: 'user' | 'master', userId: number | string) {
+    sessionStorage.removeItem(role === 'master' ? 'CastelloUser' : 'CastelloMaster');
     sessionStorage.setItem(role === 'master' ? 'CastelloMaster' : 'CastelloUser', String(userId));
     this.loggedIn.set(true);
+    this.masterLoggedIn.set(role === 'master');
   }
 
   logout() {
@@ -39,5 +43,6 @@ export class AuthenticationService {
     sessionStorage.removeItem('CastelloUser');
     sessionStorage.removeItem('CastelloMaster');
     this.loggedIn.set(false);
+    this.masterLoggedIn.set(false);
   }
 }

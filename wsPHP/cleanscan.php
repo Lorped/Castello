@@ -25,6 +25,9 @@ $Result=mysqli_query($db, $MySql);
 $MySql="DELETE FROM logpaired";
 $Result=mysqli_query($db, $MySql);
 
+$MySql="DELETE FROM loggruppi_oggetti";
+$Result=mysqli_query($db, $MySql);
+
 $MySql="DELETE FROM logrisposte";
 $Result=mysqli_query($db, $MySql);
 

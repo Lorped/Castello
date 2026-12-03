@@ -80,12 +80,13 @@ describe('AppComponent', () => {
       ['Statistiche Iscritti', '/stat'],
       ['Lista Personaggi', '/personaggilist'],
       ['Gestione Oggetti', '/oggettilist'],
+      ['Gruppi di oggetti', '/gruppioggetti'],
       ['Gestione Magie', '/magielist'],
       ['Oggetti Analizzati', '/listscan'],
       ['Logout', '/loginmaster'],
     ]);
 
-    links[4].click();
+    root.querySelector<HTMLAnchorElement>('a[href="/listscan"]')?.click();
     await fixture.whenStable();
     fixture.detectChanges();
     expect(router.url).toBe('/listscan');
@@ -115,8 +116,9 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(links().map(([label]) => label)).toEqual([
       'Statistiche Iscritti', 'Lista Personaggi', 'Gestione Oggetti',
-      'Gestione Magie', 'Oggetti Analizzati', 'Logout',
+      'Gruppi di oggetti', 'Gestione Magie', 'Oggetti Analizzati', 'Logout',
     ]);
+    expect(root.querySelector('a[href="/gruppioggetti"]')).not.toBeNull();
 
     authenticationService.logout();
     fixture.detectChanges();
@@ -130,6 +132,7 @@ describe('AppComponent', () => {
 
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('nav a')?.textContent?.trim()).toBe('Statistiche Iscritti');
+    expect(root.querySelector('a[href="/gruppioggetti"]')).not.toBeNull();
     TestBed.inject(AuthenticationService).logout();
   });
 });

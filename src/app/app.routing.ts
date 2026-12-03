@@ -1,4 +1,11 @@
-import { Routes } from '@angular/router';
+import { Routes, CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthenticationService } from './services/authentication.service';
+
+const loggedInGuard: CanActivateFn = () => {
+    const authenticationService = inject(AuthenticationService);
+    return authenticationService.isLoggedIn() || inject(Router).createUrlTree(['/loginmaster']);
+};
 
 export const APP_ROUTES: Routes = [
     { path: '', redirectTo: 'loginmaster', pathMatch: 'full' },
@@ -9,6 +16,7 @@ export const APP_ROUTES: Routes = [
     { path: 'master', loadComponent: () => import('./master/master.component').then(m => m.MasterComponent) },
     { path: 'stat', loadComponent: () => import('./stat/stat.component').then(m => m.StatComponent) },
     { path: 'oggettilist', loadComponent: () => import('./oggettilist/oggettilist.component').then(m => m.OggettilistComponent) },
+    { path: 'gruppioggetti', canActivate: [loggedInGuard], loadComponent: () => import('./gruppioggetti/gruppioggetti.component').then(m => m.GruppiOggettiComponent) },
     { path: 'prestampa', loadComponent: () => import('./prestampa/prestampa.component').then(m => m.PrestampaComponent) },
     { path: 'oggetto/:id', loadComponent: () => import('./oggettochange/oggettochange.component').then(m => m.OggettochangeComponent) },
     { path: 'personaggilist', loadComponent: () => import('./personaggilist/personaggilist.component').then(m => m.PersonaggilistComponent) },

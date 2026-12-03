@@ -1,0 +1,124 @@
+<div class="container">
+  <mat-card>
+    <mat-card-title>Gestione gruppi di oggetti</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="creaGruppo()">
+        <mat-form-field class="full">
+          <mat-label>Nome gruppo</mat-label>
+          <input matInput formControlName="nomegruppo" maxlength="150" required>
+          <mat-error [hidden]="!form.controls.nomegruppo.hasError('required') || !form.controls.nomegruppo.touched">
+            Il nome del gruppo è obbligatorio.
+          </mat-error>
+          <mat-error [hidden]="!form.controls.nomegruppo.hasError('maxlength')">
+            Il nome può contenere al massimo 150 caratteri.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full">
+          <mat-label>Esito speciale al completamento</mat-label>
+          <textarea
+            matInput
+            formControlName="pdescrizione"
+            maxlength="1024"
+            rows="3"
+            required
+          ></textarea>
+          <mat-error [hidden]="!form.controls.pdescrizione.hasError('required') || !form.controls.pdescrizione.touched">
+            L’esito speciale è obbligatorio.
+          </mat-error>
+          <mat-error [hidden]="!form.controls.pdescrizione.hasError('maxlength')">
+            L’esito può contenere al massimo 1024 caratteri.
+          </mat-error>
+        </mat-form-field>
+
+        <div class="add-object">
+          <mat-form-field class="full">
+            <mat-label>Aggiungi un oggetto</mat-label>
+            <mat-select formControlName="selezioneOggetto">
+              @for (oggetto of oggettiDisponibili(); track oggetto.IDoggetto) {
+                <mat-option [value]="oggetto.IDoggetto">{{ oggetto.nome }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="aggiungiOggetto()"
+            [disabled]="form.controls.selezioneOggetto.value === null"
+          >
+            Aggiungi
+          </button>
+        </div>
+
+        <h3>Oggetti selezionati ({{ selectedIds().length }})</h3>
+        <mat-list aria-label="Oggetti selezionati per il gruppo">
+          @for (oggetto of oggettiSelezionati(); track oggetto.IDoggetto) {
+            <mat-list-item>
+              <span matListItemTitle>{{ oggetto.nome }}</span>
+              <button
+                mat-button
+                type="button"
+                matListItemMeta
+                [attr.aria-label]="'Rimuovi ' + oggetto.nome"
+                (click)="rimuoviOggetto(oggetto.IDoggetto)"
+              >
+                Rimuovi
+              </button>
+            </mat-list-item>
+          } @empty {
+            <mat-list-item>Nessun oggetto selezionato.</mat-list-item>
+          }
+        </mat-list>
+        <p>Un gruppo deve contenere almeno due oggetti. L’ordine di scansione non è rilevante.</p>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="loading() || form.invalid || selectedIds().length < 2"
+        >
+          Conferma e crea gruppo
+        </button>
+      </form>
+
+      <p role="status" aria-live="polite">{{ feedback() }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-title>Gruppi esistenti</mat-card-title>
+    <mat-card-content>
+      @if (loading() && gruppi().length === 0) {
+        <p>Caricamento...</p>
+      } @else if (gruppi().length === 0) {
+        <p>Nessun gruppo configurato.</p>
+      } @else {
+        <mat-list aria-label="Gruppi di oggetti esistenti">
+          @for (gruppo of gruppi(); track gruppo.IDgruppo) {
+            <mat-list-item>
+              <span matListItemTitle>{{ gruppo.nomegruppo }}</span>
+              <span matListItemLine>
+                Oggetti:
+                @for (oggetto of gruppo.oggetti; track oggetto.IDoggetto; let last = $last) {
+                  {{ oggetto.nome }}{{ last ? '' : ', ' }}
+                }
+              </span>
+              <span matListItemLine>Esito: {{ gruppo.pdescrizione }}</span>
+              <button
+                mat-button
+                color="warn"
+                type="button"
+                matListItemMeta
+                [disabled]="loading()"
+                [attr.aria-label]="'Elimina il gruppo ' + gruppo.nomegruppo"
+                (click)="eliminaGruppo(gruppo)"
+              >
+                Elimina
+              </button>
+            </mat-list-item>
+          }
+        </mat-list>
+      }
+      <a routerLink="/master">Ritorna alla pagina Custode</a>
+    </mat-card-content>
+  </mat-card>
+</div>

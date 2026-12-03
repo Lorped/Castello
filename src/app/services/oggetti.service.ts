@@ -22,6 +22,36 @@ export interface OggettoPairOption {
   nome: string;
 }
 
+export interface OggettoGruppoOption {
+  IDoggetto: number;
+  nome: string;
+}
+
+export interface GruppoOggetti {
+  IDgruppo: number;
+  nomegruppo: string;
+  pdescrizione: string;
+  oggetti: OggettoGruppoOption[];
+}
+
+export interface GruppiOggettiResponse {
+  ok: boolean;
+  gruppi?: GruppoOggetti[];
+  IDgruppo?: number;
+  errore?: string;
+}
+
+export type GruppiOggettiRequest =
+  | { azione: 'lista' }
+  | {
+      azione: 'crea' | 'modifica';
+      IDgruppo?: number;
+      nomegruppo: string;
+      pdescrizione: string;
+      IDoggetti: number[];
+    }
+  | { azione: 'elimina'; IDgruppo: number };
+
 export interface OggettoPrestampa {
   IDoggetto: number | string;
   nome: string;
@@ -304,6 +334,20 @@ export class OggettiService {
 
   getoggettipair (id: number) {
     return this.http.get<OggettoPairOption[]>('https://www.roma-by-night.it/Castello/wsPHP/getoggettipair.php?id=' + id );
+  }
+
+  getgruppioggetti() {
+    return this.http.post<GruppiOggettiResponse>(
+      'https://www.roma-by-night.it/Castello/wsPHP/gruppi_oggetti.php',
+      { azione: 'lista' }
+    );
+  }
+
+  managegruppioggetti(request: GruppiOggettiRequest) {
+    return this.http.post<GruppiOggettiResponse>(
+      'https://www.roma-by-night.it/Castello/wsPHP/gruppi_oggetti.php',
+      request
+    );
   }
 
   listscan () {
